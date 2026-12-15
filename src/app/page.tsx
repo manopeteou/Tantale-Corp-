@@ -1,5 +1,5 @@
-// Cette page est l’accueil provisoire du socle décrit dans la phase 0.
-// Elle utilise le logo fourni et le texte de src/content sans contenu additionnel.
+// Cette page est l’accueil minimal décrit dans la phase 0 du blueprint.
+// Le shell commun est fourni par layout.tsx et les textes restent dans content/.
 import Image from "next/image";
 
 import { constructionContent } from "@/content/construction";
@@ -11,7 +11,7 @@ import { constructionContent } from "@/content/construction";
  */
 export default function HomePage(): React.JSX.Element {
   return (
-    <main className="flex min-h-screen items-center justify-center px-4 py-12">
+    <section className="flex min-h-[60vh] items-center justify-center px-4 py-12">
       <div className="flex w-full max-w-xl flex-col items-center gap-8 rounded-2xl bg-white p-8 text-center shadow-sm sm:p-12">
         <Image
           src="/logos/01_horizontal_couleur.svg"
@@ -25,6 +25,6 @@ export default function HomePage(): React.JSX.Element {
           {constructionContent.message}
         </h1>
       </div>
-    </main>
+    </section>
   );
 }
