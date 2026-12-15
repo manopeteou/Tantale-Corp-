@@ -1,0 +1,27 @@
+# Ce workflow vérifie les contrôles de qualité du socle à chaque contribution.
+# Il utilise le lockfile npm afin de reproduire les versions installées en local.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+      - name: Configurer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Installer les dépendances
+        run: npm ci
+      - name: Vérifier ESLint
+        run: npm run lint
+      - name: Vérifier TypeScript
+        run: npm run typecheck
+      - name: Construire l’application
+        run: npm run build
