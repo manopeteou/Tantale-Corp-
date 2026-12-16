@@ -1,5 +1,5 @@
 // Ce fichier centralise le texte et les étapes de l’approche présentée au visiteur.
-// Les étapes restent sans animations dans cette phase de contenus.
+// Le composant Parcours anime le tracé et ses repères sans déplacer ces contenus éditoriaux.
 
 /**
  * Texte fourni pour l’approche et ses trois étapes.

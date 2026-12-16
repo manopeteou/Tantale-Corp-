@@ -119,3 +119,25 @@ body {
 .skip-link:focus {
   transform: translateY(0);
 }
+
+.motion-interactive {
+  transition:
+    transform 180ms ease,
+    opacity 180ms ease;
+}
+
+.motion-interactive:hover,
+.motion-interactive:focus-visible {
+  transform: translateY(-2px);
+  opacity: 0.96;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-interactive,
+  .motion-interactive:hover,
+  .motion-interactive:focus-visible {
+    transform: none;
+    opacity: 1;
+    transition: none;
+  }
+}

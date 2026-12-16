@@ -60,7 +60,7 @@ export function ContactDetails(): React.JSX.Element | null {
         <a
           href={`https://wa.me/${whatsapp}?text=${whatsappMessage}`}
           aria-label={societeContent.whatsappLabel}
-          className="inline-flex min-h-12 items-center justify-center rounded-md bg-brand-blue px-5 font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-cyan"
+          className="motion-interactive inline-flex min-h-12 items-center justify-center rounded-md bg-brand-blue px-5 font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-cyan"
         >
           {pagesContent.contact.whatsappLinkLabel}
         </a>

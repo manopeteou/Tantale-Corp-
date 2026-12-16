@@ -1,4 +1,4 @@
 # `ui/`
 
-Ce dossier contient les primitives shadcn/ui utilisées par les vues.
-Préserver leur comportement clavier et l’annonce des libellés accessibles.
+Ce dossier regroupe les primitives shadcn/ui et les composants d’interface partagés.
+Les animations restent optionnelles, suivent `prefers-reduced-motion` et ne masquent jamais le rendu serveur.

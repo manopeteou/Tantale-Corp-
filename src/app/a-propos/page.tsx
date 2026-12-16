@@ -1,7 +1,9 @@
 // Cette route présente l’origine du nom et la promesse fournie par Tantale Corp.
-// La tuile « 73 Ta » est dessinée en HTML et CSS sans asset ni animation.
+// La tuile « 73 Ta » reste en HTML/CSS et son contour se dessine avec Motion.
 import type { Metadata } from "next";
 
+import { TuileTantale } from "@/components/about/TuileTantale";
+import { Reveal } from "@/components/ui/Reveal";
 import { createPageMetadata, pagesContent } from "@/content/pages";
 
 export const metadata: Metadata = createPageMetadata(
@@ -17,33 +19,31 @@ export default function AProposPage(): React.JSX.Element {
   const content = pagesContent.about;
 
   return (
-    <section className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-[1fr_auto] md:items-center lg:px-8">
-      <div>
-        <h1 className="text-3xl font-semibold text-brand-navy sm:text-4xl">
-          {content.title}
-        </h1>
-        <p className="mt-6 max-w-3xl text-lg leading-relaxed text-slate-700">
-          {content.origin}
-        </p>
-        <p className="mt-6 max-w-3xl text-xl font-semibold leading-relaxed text-brand-blue">
-          {content.promise}
-        </p>
-      </div>
-      <div
-        role="img"
-        aria-label={`${content.elementTypeLabel} ${content.elementNumber}, ${content.elementSymbolLabel} ${content.elementSymbol}`}
-        className="mx-auto grid size-56 grid-cols-2 grid-rows-[auto_1fr_auto] rounded-2xl border-4 border-brand-cyan bg-brand-navy p-5 text-white shadow-lg"
-      >
-        <span className="col-span-2 text-2xl font-semibold text-brand-cyan">
-          {content.elementTypeLabel} {content.elementNumber}
-        </span>
-        <span className="col-span-2 self-center text-center text-7xl font-bold">
-          {content.elementSymbol}
-        </span>
-        <span className="col-span-2 text-center text-sm font-semibold tracking-widest">
-          {content.elementName}
-        </span>
-      </div>
-    </section>
+    <Reveal className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <section className="grid gap-10 md:grid-cols-[1fr_auto] md:items-center">
+        <div>
+          <h1 className="text-3xl font-semibold text-brand-navy sm:text-4xl">
+            {content.title}
+          </h1>
+          <p className="mt-6 max-w-3xl text-lg leading-relaxed text-slate-700">
+            {content.origin}
+          </p>
+          <p className="mt-6 max-w-3xl text-xl font-semibold leading-relaxed text-brand-blue">
+            {content.promise}
+          </p>
+        </div>
+        <TuileTantale
+          id="tuile-tantale"
+          ariaLabel={`${content.elementTypeLabel} ${content.elementNumber}, ${content.elementSymbolLabel} ${content.elementSymbol}`}
+          number={
+            <>
+              {content.elementTypeLabel} {content.elementNumber}
+            </>
+          }
+          symbol={content.elementSymbol}
+          name={content.elementName}
+        />
+      </section>
+    </Reveal>
   );
 }
