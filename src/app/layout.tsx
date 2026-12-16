@@ -1,32 +1,59 @@
-// Ce fichier fournit le document HTML commun à toutes les vues du blueprint.
-// La langue française est déclarée ici pour l’accessibilité et le référencement.
+// Ce fichier compose le shell partagé des routes App Router du blueprint.
+// next/font embarque Inter avec le site afin d’éviter une requête de police du navigateur.
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { Inter } from "next/font/google";
+
+import { BoutonWhatsApp } from "@/components/layout/BoutonWhatsApp";
+import { Footer } from "@/components/layout/Footer";
+import { Header } from "@/components/layout/Header";
+import { societeContent } from "@/content/societe";
 import "./globals.css";
 
-import { constructionContent } from "@/content/construction";
-import { Geist } from "next/font/google";
-import { cn } from "@/lib/utils";
-
-const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  title: constructionContent.siteName,
-  description: constructionContent.message,
+  title: societeContent.name,
+  description: societeContent.description,
+  icons: {
+    icon: "/logos/04_icone_couleur.svg",
+  },
+  openGraph: {
+    title: societeContent.name,
+    description: societeContent.description,
+    type: "website",
+  },
 };
 
 /**
- * Affiche la structure HTML partagée par les pages de l’application.
+ * Affiche le document HTML et les éléments persistants sur chaque route.
  *
  * @param props.children Contenu de la page courante.
- * @returns Le document racine avec la langue du site déclarée.
+ * @returns Le document racine français avec navigation et zone principale.
  */
 export default function RootLayout({
   children,
 }: Readonly<{ children: ReactNode }>): React.JSX.Element {
   return (
-    <html lang="fr" className={cn("font-sans", geist.variable)}>
-      <body>{children}</body>
+    <html lang="fr" className={inter.variable}>
+      <body>
+        <a
+          href="#contenu"
+          className="skip-link rounded-sm bg-white px-4 py-3 font-semibold text-brand-navy shadow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
+        >
+          {societeContent.skipLink}
+        </a>
+        <Header />
+        <main id="contenu" tabIndex={-1}>
+          {children}
+        </main>
+        <Footer />
+        <BoutonWhatsApp />
+      </body>
     </html>
   );
 }

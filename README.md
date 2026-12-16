@@ -1,6 +1,6 @@
 # Tantale Corp
 
-Socle du site vitrine Tantale Corp, initialisé selon la phase 0 du blueprint.
+Site vitrine Next.js de Tantale Corp, structuré selon le blueprint technique.
 
 ## Commandes
 
@@ -10,4 +10,6 @@ Socle du site vitrine Tantale Corp, initialisé selon la phase 0 du blueprint.
 - `npm run format` : formater les fichiers de l’application et de configuration.
 - `npm run build` : construire l’application pour la production.
 
-Les dépendances sont verrouillées dans `package-lock.json`. Les composants shadcn/ui et les intégrations métier seront ajoutés dans les phases suivantes.
+Les textes et métadonnées se trouvent dans `src/content/`. Les coordonnées publiques sont à renseigner dans les variables `NEXT_PUBLIC_*` décrites dans `.env.example`.
+
+Les dépendances sont verrouillées dans `package-lock.json`. Le formulaire et ses intégrations serveur restent réservés aux phases prévues du blueprint.

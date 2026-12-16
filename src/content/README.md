@@ -1,4 +1,4 @@
 # `content/`
 
-Ce dossier regroupe les textes du site en français, séparés des composants.
-Ne pas y ajouter de coordonnées, chiffres ou références qui n’ont pas été fournis.
+Ce dossier regroupe les textes français, libellés et métadonnées du site.
+N’ajouter ni coordonnées, chiffres, références ni contenus non fournis et validés.
