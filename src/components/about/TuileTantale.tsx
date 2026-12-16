@@ -6,6 +6,7 @@ import { useRef, type ReactNode } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
 
 import { useHydrated } from "@/lib/useHydrated";
+import { motionDurations, motionEasing, motionOffsets } from "@/lib/motion";
 
 type TuileTantaleProps = {
   /** Identifiant stable utilisé pour nommer l’illustration accessible. */
@@ -71,24 +72,35 @@ export function TuileTantale({
             strokeWidth="4"
             initial={{ pathLength: 0 }}
             animate={isInView ? { pathLength: 1 } : { pathLength: 0 }}
-            transition={{ duration: 0.8, ease: "easeInOut" }}
+            transition={{
+              duration: motionDurations.pathDraw,
+              ease: motionEasing.layout,
+            }}
           />
         </svg>
       ) : null}
-      <span className="col-span-2 text-2xl font-semibold text-brand-cyan">
+      <span className="col-span-2 font-mono text-2xl font-semibold text-brand-cyan">
         {number}
       </span>
       {isAnimated ? (
         <motion.span
-          className="col-span-2 self-center text-center text-7xl font-bold"
-          initial={{ opacity: 0, y: 5 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 5 }}
-          transition={{ duration: 0.35, delay: 0.65, ease: "easeOut" }}
+          className="col-span-2 self-center text-center font-mono text-7xl font-bold"
+          initial={{ opacity: 0, y: motionOffsets.titleY }}
+          animate={
+            isInView
+              ? { opacity: 1, y: 0 }
+              : { opacity: 0, y: motionOffsets.titleY }
+          }
+          transition={{
+            duration: motionDurations.reveal,
+            delay: motionDurations.pathDraw,
+            ease: motionEasing.standard,
+          }}
         >
           {symbol}
         </motion.span>
       ) : (
-        <span className="col-span-2 self-center text-center text-7xl font-bold">
+        <span className="col-span-2 self-center text-center font-mono text-7xl font-bold">
           {symbol}
         </span>
       )}

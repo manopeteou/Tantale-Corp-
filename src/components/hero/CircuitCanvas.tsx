@@ -4,6 +4,7 @@
 
 import { useEffect, useRef } from "react";
 import { useReducedMotion } from "motion/react";
+import { motionDurations } from "@/lib/motion";
 
 type CircuitPoint = {
   x: number;
@@ -26,14 +27,25 @@ type CircuitTrace = {
 };
 
 /**
+ * Variante de densité et de vitesse du décor de circuits.
+ */
+export type CircuitCanvasVariant = "hero" | "footer";
+
+/**
  * Construit un nombre réduit de traces à angles droits selon la largeur d’écran.
  *
  * @param width Largeur CSS disponible pour le canvas.
  * @param height Hauteur CSS disponible pour le canvas.
+ * @param variant Densité et vitesse adaptées à la zone d’affichage.
  * @returns Traces, nœuds et longueurs précalculées pour le dessin.
  */
-function createCircuitTraces(width: number, height: number): CircuitTrace[] {
-  const count = width < 640 ? 5 : 10;
+function createCircuitTraces(
+  width: number,
+  height: number,
+  variant: CircuitCanvasVariant,
+): CircuitTrace[] {
+  const count =
+    variant === "footer" ? (width < 640 ? 3 : 5) : width < 640 ? 5 : 10;
 
   return Array.from({ length: count }, (_, index) => {
     const baseY = (height * (index + 1)) / (count + 1);
@@ -69,7 +81,12 @@ function createCircuitTraces(width: number, height: number): CircuitTrace[] {
       segments,
       totalLength,
       phase: index / count,
-      period: 4200 + (index % 4) * 650,
+      period:
+        variant === "footer"
+          ? motionDurations.footerCircuitPeriod +
+            (index % 4) * motionDurations.footerCircuitStagger
+          : motionDurations.heroCircuitPeriod +
+            (index % 4) * motionDurations.heroCircuitStagger,
     };
   });
 }
@@ -99,9 +116,15 @@ function pointOnTrace(trace: CircuitTrace, progress: number): CircuitPoint {
 /**
  * Dessine des traces et impulsions lumineuses adaptatives dans le héros.
  *
- * @returns Un canvas purement décoratif, en pause hors écran ou onglet masqué.
+ * @param props.variant Variante de densité, sans modifier le rendu héros par défaut.
+ * @returns Un canvas décoratif, en pause hors écran ou onglet masqué.
  */
-export function CircuitCanvas(): React.JSX.Element {
+export function CircuitCanvas({
+  variant = "hero",
+}: {
+  /** Zone qui détermine la densité, la vitesse et la réactivité du canvas. */
+  variant?: CircuitCanvasVariant;
+} = {}): React.JSX.Element {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const reducedMotion = useReducedMotion();
 
@@ -119,14 +142,16 @@ export function CircuitCanvas(): React.JSX.Element {
     let isInView = false;
     let animationFrame = 0;
     let pointer: CircuitPoint | null = null;
-    const canTrackPointer = window.matchMedia("(pointer: fine)").matches;
+    const canTrackPointer =
+      variant === "hero" && window.matchMedia("(pointer: fine)").matches;
+    const opacity = variant === "footer" ? 0.34 : 1;
     const shouldAnimate = (): boolean =>
       reducedMotion !== true && isInView && !document.hidden;
 
     const draw = (timestamp: number): void => {
       context.clearRect(0, 0, width, height);
       context.lineWidth = 1;
-      context.strokeStyle = "rgba(56, 189, 248, 0.2)";
+      context.strokeStyle = `rgba(56, 189, 248, ${0.2 * opacity})`;
 
       for (const trace of traces) {
         context.beginPath();
@@ -139,7 +164,7 @@ export function CircuitCanvas(): React.JSX.Element {
         for (const point of trace.points.slice(1, -1)) {
           context.beginPath();
           context.arc(point.x, point.y, 2.1, 0, Math.PI * 2);
-          context.fillStyle = "rgba(56, 189, 248, 0.55)";
+          context.fillStyle = `rgba(56, 189, 248, ${0.55 * opacity})`;
           context.fill();
         }
 
@@ -158,9 +183,15 @@ export function CircuitCanvas(): React.JSX.Element {
               );
 
         context.beginPath();
-        context.arc(pulse.x, pulse.y, 3 + proximity, 0, Math.PI * 2);
+        context.arc(
+          pulse.x,
+          pulse.y,
+          (3 + proximity) * (variant === "footer" ? 0.8 : 1),
+          0,
+          Math.PI * 2,
+        );
         context.fillStyle = "#38BDF8";
-        context.globalAlpha = 0.72 + proximity * 0.28;
+        context.globalAlpha = (0.72 + proximity * 0.28) * opacity;
         context.shadowColor = "#38BDF8";
         context.shadowBlur = 12 + proximity * 10;
         context.fill();
@@ -203,7 +234,7 @@ export function CircuitCanvas(): React.JSX.Element {
       canvas.width = Math.round(width * pixelRatio);
       canvas.height = Math.round(height * pixelRatio);
       context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-      traces = createCircuitTraces(width, height);
+      traces = createCircuitTraces(width, height, variant);
       start();
     };
 
@@ -250,7 +281,7 @@ export function CircuitCanvas(): React.JSX.Element {
         window.removeEventListener("pointermove", updatePointer);
       }
     };
-  }, [reducedMotion]);
+  }, [reducedMotion, variant]);
 
   return (
     <canvas

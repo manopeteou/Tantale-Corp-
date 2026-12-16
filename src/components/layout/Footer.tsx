@@ -4,6 +4,8 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { CircuitCanvasLoader } from "@/components/hero/CircuitCanvasLoader";
+import { PointerHalo } from "@/components/ui/PointerHalo";
 import { societeContent } from "@/content/societe";
 
 /**
@@ -59,39 +61,43 @@ export function Footer(): React.JSX.Element {
         </nav>
 
         {phone || email || address ? (
-          <address
-            aria-label={societeContent.contactRegionLabel}
-            className="flex flex-col gap-3 not-italic"
-          >
-            {phone ? (
-              <p>
-                <span>{societeContent.phoneLabel}: </span>
-                <a
-                  href={`tel:${phone.replace(/\s/g, "")}`}
-                  className="text-brand-cyan underline-offset-4 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-cyan"
-                >
-                  {phone}
-                </a>
-              </p>
-            ) : null}
-            {email ? (
-              <p>
-                <span>{societeContent.emailLabel}: </span>
-                <a
-                  href={`mailto:${email}`}
-                  className="text-brand-cyan underline-offset-4 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-cyan"
-                >
-                  {email}
-                </a>
-              </p>
-            ) : null}
-            {address ? (
-              <p>
-                <span>{societeContent.addressLabel}: </span>
-                <span>{address}</span>
-              </p>
-            ) : null}
-          </address>
+          <div className="footer-contact-zone relative isolate overflow-hidden rounded-xl bg-gradient-to-br from-brand-navy via-brand-navy to-brand-blue p-5">
+            <CircuitCanvasLoader variant="footer" />
+            <PointerHalo />
+            <address
+              aria-label={societeContent.contactRegionLabel}
+              className="relative z-10 flex flex-col gap-3 not-italic"
+            >
+              {phone ? (
+                <p>
+                  <span>{societeContent.phoneLabel}: </span>
+                  <a
+                    href={`tel:${phone.replace(/\s/g, "")}`}
+                    className="font-mono text-brand-cyan underline-offset-4 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-cyan"
+                  >
+                    {phone}
+                  </a>
+                </p>
+              ) : null}
+              {email ? (
+                <p>
+                  <span>{societeContent.emailLabel}: </span>
+                  <a
+                    href={`mailto:${email}`}
+                    className="text-brand-cyan underline-offset-4 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-cyan"
+                  >
+                    {email}
+                  </a>
+                </p>
+              ) : null}
+              {address ? (
+                <p>
+                  <span>{societeContent.addressLabel}: </span>
+                  <span>{address}</span>
+                </p>
+              ) : null}
+            </address>
+          </div>
         ) : null}
       </div>
       <div className="border-t border-white/20">

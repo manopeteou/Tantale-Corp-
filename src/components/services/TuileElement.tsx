@@ -11,6 +11,12 @@ import {
 import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 
 import { useHydrated } from "@/lib/useHydrated";
+import {
+  motionDurations,
+  motionEasing,
+  motionOffsets,
+  motionSprings,
+} from "@/lib/motion";
 
 type ServiceTileItem = {
   /** Identifiant stable de la tuile et du panneau de détails. */
@@ -68,7 +74,7 @@ export function TuileElement({ items }: TuileElementProps): React.JSX.Element {
     <LayoutGroup id="services">
       <motion.ul
         onKeyDown={handleKeyDown}
-        className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+        className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3"
       >
         {items.map((item) => {
           const isSelected = selectedId === item.id;
@@ -78,10 +84,10 @@ export function TuileElement({ items }: TuileElementProps): React.JSX.Element {
             <motion.li
               key={item.id}
               layout
-              className={`rounded-lg ${
+              className={`service-tile-item relative rounded-lg ${
                 isSelected ? "sm:col-span-2 lg:col-span-3" : ""
               }`}
-              transition={{ layout: { duration: 0.35, ease: "easeInOut" } }}
+              transition={{ layout: motionSprings.tile }}
             >
               <motion.div
                 layout
@@ -102,8 +108,10 @@ export function TuileElement({ items }: TuileElementProps): React.JSX.Element {
                   aria-expanded={isSelected}
                   aria-controls={isSelected ? detailId : undefined}
                   onClick={() => setSelectedId(isSelected ? null : item.id)}
-                  className="motion-interactive relative flex min-h-36 w-full flex-col items-start justify-between gap-5 rounded-lg border border-slate-200 bg-white p-6 text-left text-brand-navy shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
-                  transition={{ layout: { duration: 0.35, ease: "easeInOut" } }}
+                  className={`service-tile-button relative flex min-h-36 w-full flex-col items-start justify-between gap-5 rounded-lg border border-slate-200 bg-white p-6 text-left text-brand-navy shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue ${
+                    isSelected ? "service-tile-button--selected" : ""
+                  }`}
+                  transition={{ layout: motionSprings.tile }}
                 >
                   {item.trigger}
                 </motion.button>
@@ -111,10 +119,13 @@ export function TuileElement({ items }: TuileElementProps): React.JSX.Element {
                   {isSelected ? (
                     <motion.div
                       key={detailId}
-                      initial={{ opacity: 0, y: 8 }}
+                      initial={{ opacity: 0, y: motionOffsets.revealY }}
                       animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: 8 }}
-                      transition={{ duration: 0.22, ease: "easeOut" }}
+                      exit={{ opacity: 0, y: motionOffsets.revealY }}
+                      transition={{
+                        duration: motionDurations.micro,
+                        ease: motionEasing.standard,
+                      }}
                       className="rounded-lg border border-slate-200 bg-white p-6 sm:p-8"
                     >
                       {item.detail}

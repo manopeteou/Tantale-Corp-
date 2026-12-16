@@ -6,6 +6,7 @@ import { useRef, type ReactNode } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
 
 import { useHydrated } from "@/lib/useHydrated";
+import { motionDurations, motionEasing, motionOffsets } from "@/lib/motion";
 
 type RevealProps = {
   /** Contenu serveur à révéler lorsqu’il entre dans la zone visible. */
@@ -40,9 +41,17 @@ export function Reveal({
     <div ref={ref} className={className}>
       {isEnhanced && !reducedMotion ? (
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
-          transition={{ duration: 0.45, delay, ease: "easeOut" }}
+          initial={{ opacity: 0, y: motionOffsets.revealY }}
+          animate={
+            isVisible
+              ? { opacity: 1, y: 0 }
+              : { opacity: 0, y: motionOffsets.revealY }
+          }
+          transition={{
+            duration: motionDurations.reveal,
+            delay,
+            ease: motionEasing.standard,
+          }}
         >
           {children}
         </motion.div>

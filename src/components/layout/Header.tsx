@@ -6,8 +6,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { MenuIcon } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
+import { Button } from "@/components/ui/Button";
 import {
   Sheet,
   SheetContent,
@@ -25,14 +26,33 @@ import { societeContent } from "@/content/societe";
 export function Header(): React.JSX.Element {
   const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const updateScrollState = (): void => {
+      setIsScrolled(window.scrollY > 16);
+    };
+
+    updateScrollState();
+    window.addEventListener("scroll", updateScrollState, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", updateScrollState);
+    };
+  }, []);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+    <header
+      data-scrolled={isScrolled ? "true" : "false"}
+      className={`site-header sticky top-0 z-40 ${
+        isScrolled ? "site-header--scrolled" : ""
+      }`}
+    >
+      <div className="site-header-inner mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
           aria-label={societeContent.headerLogoAlt}
-          className="shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue"
+          className="site-header-logo shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue"
         >
           <Image
             src="/logos/01_horizontal_couleur.svg"
@@ -40,7 +60,7 @@ export function Header(): React.JSX.Element {
             width={172}
             height={56}
             priority
-            className="h-10 w-auto"
+            className="h-12 w-auto"
           />
         </Link>
 
@@ -56,22 +76,19 @@ export function Header(): React.JSX.Element {
                 key={item.href}
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}
-                className={`inline-flex min-h-11 items-center border-b-2 px-2 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue ${
+                className={`navigation-circuit-link inline-flex min-h-11 items-center px-2 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue ${
                   isActive
-                    ? "border-brand-blue text-brand-blue"
-                    : "border-transparent text-brand-navy hover:border-brand-cyan hover:text-brand-blue"
+                    ? "text-brand-blue"
+                    : "text-brand-navy hover:text-brand-blue"
                 }`}
               >
                 {item.label}
               </Link>
             );
           })}
-          <Link
-            href="/contact"
-            className="motion-interactive ml-3 inline-flex min-h-11 items-center justify-center rounded-md bg-brand-blue px-4 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-cyan"
-          >
+          <Button href="/contact" size="compact" className="ml-3">
             {societeContent.contactAction}
-          </Link>
+          </Button>
         </nav>
 
         <div className="lg:hidden">
@@ -80,7 +97,7 @@ export function Header(): React.JSX.Element {
               <button
                 type="button"
                 aria-label={societeContent.openMenuLabel}
-                className="motion-interactive inline-flex size-11 items-center justify-center rounded-md text-brand-navy hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
+                className="glass-button glass-button--secondary glass-button--icon"
               >
                 <MenuIcon aria-hidden="true" className="size-6" />
               </button>
@@ -105,7 +122,7 @@ export function Header(): React.JSX.Element {
                       href={item.href}
                       aria-current={isActive ? "page" : undefined}
                       onClick={() => setIsMenuOpen(false)}
-                      className={`flex min-h-12 items-center rounded-md px-4 text-base font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue ${
+                      className={`navigation-circuit-link flex min-h-12 items-center rounded-md px-4 text-base font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue ${
                         isActive
                           ? "bg-blue-50 text-brand-blue"
                           : "text-brand-navy hover:bg-slate-100"
@@ -115,13 +132,14 @@ export function Header(): React.JSX.Element {
                     </Link>
                   );
                 })}
-                <Link
+                <Button
                   href="/contact"
+                  size="compact"
                   onClick={() => setIsMenuOpen(false)}
-                  className="motion-interactive mt-2 inline-flex min-h-12 items-center justify-center rounded-md bg-brand-blue px-4 text-base font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
+                  className="mt-2"
                 >
                   {societeContent.contactAction}
-                </Link>
+                </Button>
               </nav>
             </SheetContent>
           </Sheet>

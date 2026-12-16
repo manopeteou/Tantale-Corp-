@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
 
 import { useHydrated } from "@/lib/useHydrated";
+import { motionDurations, motionEasing, motionOffsets } from "@/lib/motion";
 
 type TemplateProps = {
   /** Contenu de la route courante transmis par l’App Router. */
@@ -30,9 +31,12 @@ export default function Template({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 8 }}
+      initial={{ opacity: 0, y: motionOffsets.titleY }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3, ease: "easeOut" }}
+      transition={{
+        duration: motionDurations.pageEnter,
+        ease: motionEasing.standard,
+      }}
     >
       {children}
     </motion.div>

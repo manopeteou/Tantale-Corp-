@@ -16,6 +16,8 @@ import { useHydrated } from "@/lib/useHydrated";
 type ParcoursStepContent = {
   /** Clé stable issue du contenu des étapes. */
   id: string;
+  /** Identifiant de fragment ciblé depuis les cartes d’accueil. */
+  anchorId: string;
   /** Numéro et titre rendus côté serveur. */
   content: ReactNode;
 };
@@ -26,6 +28,8 @@ type ParcoursProps = {
 };
 
 type ParcoursStepProps = {
+  /** Fragment qui permet de cibler l’étape depuis la page d’accueil. */
+  anchorId: string;
   /** Progression générale du tracé de circuit. */
   progress: MotionValue<number>;
   /** Position logique de cette étape dans le parcours. */
@@ -39,6 +43,7 @@ type ParcoursStepProps = {
 /**
  * Anime le nœud lumineux correspondant au franchissement de chaque étape.
  *
+ * @param props.anchorId Identifiant de fragment de l’étape.
  * @param props.progress Progression partagée du tracé.
  * @param props.index Position de l’étape.
  * @param props.isAnimated Indique si l’opacité suit le tracé.
@@ -46,6 +51,7 @@ type ParcoursStepProps = {
  * @returns Une étape sémantique avec un indicateur décoratif animé.
  */
 function ParcoursStep({
+  anchorId,
   progress,
   index,
   isAnimated,
@@ -59,7 +65,10 @@ function ParcoursStep({
   );
 
   return (
-    <li className="relative min-h-28 rounded-lg border border-slate-200 bg-white p-6 pl-12 md:pl-6">
+    <li
+      id={anchorId}
+      className="approche-card-target relative min-h-28 rounded-lg border border-slate-200 bg-white p-6 pl-12 md:pl-6"
+    >
       <motion.span
         aria-hidden="true"
         style={{ opacity: isAnimated ? light : 1 }}
@@ -125,6 +134,7 @@ export function Parcours({ steps }: ParcoursProps): React.JSX.Element {
       {steps.map((step, index) => (
         <ParcoursStep
           key={step.id}
+          anchorId={step.anchorId}
           progress={scrollYProgress}
           index={index}
           isAnimated={isAnimated}

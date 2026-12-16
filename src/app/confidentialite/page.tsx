@@ -3,6 +3,8 @@
 import type { Metadata } from "next";
 
 import { Reveal } from "@/components/ui/Reveal";
+import { PageTitle } from "@/components/ui/PageTitle";
+import { Button } from "@/components/ui/Button";
 import { createPageMetadata, pagesContent } from "@/content/pages";
 import { privacyContent } from "@/content/privacy";
 
@@ -21,9 +23,10 @@ export default function ConfidentialitePage(): React.JSX.Element {
   return (
     <Reveal className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
       <article>
-        <h1 className="text-3xl font-semibold text-brand-navy sm:text-4xl">
-          {pagesContent.privacy.title}
-        </h1>
+        <PageTitle
+          lines={[pagesContent.privacy.title]}
+          className="text-3xl font-semibold text-brand-navy sm:text-4xl"
+        />
         <div className="mt-10 space-y-8">
           {privacyContent.sections.map((section) => (
             <section key={section.id}>
@@ -35,12 +38,13 @@ export default function ConfidentialitePage(): React.JSX.Element {
               </p>
               {section.id === "rights" && email ? (
                 <p className="mt-3">
-                  <a
+                  <Button
                     href={`mailto:${email}`}
-                    className="motion-interactive font-medium text-brand-blue underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
+                    size="compact"
+                    className="mt-2"
                   >
                     {privacyContent.contactLabel}
-                  </a>
+                  </Button>
                 </p>
               ) : null}
             </section>

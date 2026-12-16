@@ -3,6 +3,7 @@
 import type { Metadata } from "next";
 
 import { Reveal } from "@/components/ui/Reveal";
+import { PageTitle } from "@/components/ui/PageTitle";
 import { createPageMetadata, pagesContent } from "@/content/pages";
 import { legalContent } from "@/content/legal";
 
@@ -19,9 +20,10 @@ export default function MentionsLegalesPage(): React.JSX.Element {
   return (
     <Reveal className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
       <article>
-        <h1 className="text-3xl font-semibold text-brand-navy sm:text-4xl">
-          {pagesContent.legal.title}
-        </h1>
+        <PageTitle
+          lines={[pagesContent.legal.title]}
+          className="text-3xl font-semibold text-brand-navy sm:text-4xl"
+        />
         <div className="mt-10 space-y-8">
           {legalContent.sections.map((section) => (
             <section key={section.id}>

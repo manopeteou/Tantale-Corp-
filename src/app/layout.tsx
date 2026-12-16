@@ -1,19 +1,36 @@
 // Ce fichier compose le shell partagé des routes App Router du blueprint.
-// next/font embarque Inter avec le site afin d’éviter une requête de police du navigateur.
+// next/font embarque les trois familles utilisées sans requête de police du navigateur.
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Inter } from "next/font/google";
+import { DM_Sans, IBM_Plex_Mono, Sora } from "next/font/google";
 import { MotionConfig } from "motion/react";
 
 import { BoutonWhatsApp } from "@/components/layout/BoutonWhatsApp";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { ReadingProgress } from "@/components/ui/ReadingProgress";
 import { societeContent } from "@/content/societe";
+import { motionCssVariables } from "@/lib/motion";
 import "./globals.css";
 
-const inter = Inter({
+const sora = Sora({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["400", "600", "700"],
+  variable: "--font-titre",
+  display: "swap",
+});
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-texte",
+  display: "swap",
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  variable: "--font-detail",
   display: "swap",
 });
 
@@ -40,15 +57,48 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: ReactNode }>): React.JSX.Element {
   return (
-    <html lang="fr" className={inter.variable}>
-      <body>
+    <html
+      lang="fr"
+      className={`${sora.variable} ${dmSans.variable} ${ibmPlexMono.variable}`}
+    >
+      <body style={motionCssVariables}>
         <MotionConfig reducedMotion="user">
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            className="glass-filter-definitions"
+          >
+            <filter
+              id="glass-refraction"
+              x="-10%"
+              y="-10%"
+              width="120%"
+              height="120%"
+              colorInterpolationFilters="sRGB"
+            >
+              <feTurbulence
+                type="fractalNoise"
+                baseFrequency="0.012 0.02"
+                numOctaves="1"
+                seed="7"
+                result="texture"
+              />
+              <feDisplacementMap
+                in="SourceGraphic"
+                in2="texture"
+                scale="3"
+                xChannelSelector="R"
+                yChannelSelector="G"
+              />
+            </filter>
+          </svg>
           <a
             href="#contenu"
             className="skip-link rounded-sm bg-white px-4 py-3 font-semibold text-brand-navy shadow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
           >
             {societeContent.skipLink}
           </a>
+          <ReadingProgress />
           <Header />
           <main id="contenu" tabIndex={-1}>
             {children}

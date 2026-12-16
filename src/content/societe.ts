@@ -1,6 +1,8 @@
 // Ce fichier centralise l’identité, la navigation et les libellés communs du site.
 // Les coordonnées d’entreprise sont lues depuis les variables d’environnement publiques.
 
+const taglineLines = ["L'élément clé de votre", "transformation digitale."];
+
 /**
  * Contenus français partagés dans l’en-tête, le pied de page et les pages.
  */
@@ -9,7 +11,8 @@ export const societeContent = {
   location: "Lomé (Togo)",
   description:
     "Tantale Corp accompagne les entreprises et les organisations dans leur passage au numérique.",
-  tagline: "L'élément clé de votre transformation digitale.",
+  tagline: taglineLines.join(" "),
+  taglineLines,
   headerLogoAlt: "Tantale Corp, accueil",
   footerLogoAlt: "Tantale Corp",
   skipLink: "Aller au contenu",
@@ -26,7 +29,17 @@ export const societeContent = {
   emailLabel: "E-mail",
   addressLabel: "Adresse",
   whatsappLabel: "Contacter Tantale Corp sur WhatsApp",
-  contactDetailsTitle: "Coordonnées",
+  contactDetailsTitle: "Circuit de contact",
+  contactActionsLabel: "Actions de contact",
+  phoneActionLabel: "Appeler",
+  whatsappActionLabel: "WhatsApp",
+  copyPhoneLabel: "Copier",
+  copyPhoneAriaPrefix: "Copier le numéro",
+  copyPhoneSuccess: "Numéro copié.",
+  copyPhoneError: "Impossible de copier le numéro.",
+  phoneAriaPrefix: "Appeler Tantale Corp au",
+  emailAriaPrefix: "Envoyer un e-mail à Tantale Corp à l'adresse",
+  addressAriaPrefix: "Afficher l'adresse de Tantale Corp sur Google Maps",
   copyrightSymbol: "©",
   navigation: [
     { href: "/", label: "Accueil" },
