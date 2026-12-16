@@ -68,7 +68,7 @@ export function Header(): React.JSX.Element {
           })}
           <Link
             href="/contact"
-            className="ml-3 inline-flex min-h-11 items-center justify-center rounded-md bg-brand-blue px-4 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-cyan"
+            className="motion-interactive ml-3 inline-flex min-h-11 items-center justify-center rounded-md bg-brand-blue px-4 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-cyan"
           >
             {societeContent.contactAction}
           </Link>
@@ -80,7 +80,7 @@ export function Header(): React.JSX.Element {
               <button
                 type="button"
                 aria-label={societeContent.openMenuLabel}
-                className="inline-flex size-11 items-center justify-center rounded-md text-brand-navy hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
+                className="motion-interactive inline-flex size-11 items-center justify-center rounded-md text-brand-navy hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
               >
                 <MenuIcon aria-hidden="true" className="size-6" />
               </button>
@@ -118,7 +118,7 @@ export function Header(): React.JSX.Element {
                 <Link
                   href="/contact"
                   onClick={() => setIsMenuOpen(false)}
-                  className="mt-2 inline-flex min-h-12 items-center justify-center rounded-md bg-brand-blue px-4 text-base font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
+                  className="motion-interactive mt-2 inline-flex min-h-12 items-center justify-center rounded-md bg-brand-blue px-4 text-base font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
                 >
                   {societeContent.contactAction}
                 </Link>

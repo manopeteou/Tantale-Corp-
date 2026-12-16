@@ -25,7 +25,7 @@ export function BoutonWhatsApp(): React.JSX.Element | null {
     <a
       href={`https://wa.me/${phoneNumber}?text=${message}`}
       aria-label={societeContent.whatsappLabel}
-      className="fixed right-4 bottom-4 z-40 inline-flex size-14 items-center justify-center rounded-full bg-brand-blue text-white shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-cyan sm:right-6 sm:bottom-6"
+      className="motion-interactive fixed right-4 bottom-4 z-40 inline-flex size-14 items-center justify-center rounded-full bg-brand-blue text-white shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-cyan sm:right-6 sm:bottom-6"
     >
       <MessageCircle aria-hidden="true" className="size-6" />
     </a>

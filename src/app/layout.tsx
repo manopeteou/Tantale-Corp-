@@ -3,6 +3,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Inter } from "next/font/google";
+import { MotionConfig } from "motion/react";
 
 import { BoutonWhatsApp } from "@/components/layout/BoutonWhatsApp";
 import { Footer } from "@/components/layout/Footer";
@@ -41,18 +42,20 @@ export default function RootLayout({
   return (
     <html lang="fr" className={inter.variable}>
       <body>
-        <a
-          href="#contenu"
-          className="skip-link rounded-sm bg-white px-4 py-3 font-semibold text-brand-navy shadow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
-        >
-          {societeContent.skipLink}
-        </a>
-        <Header />
-        <main id="contenu" tabIndex={-1}>
-          {children}
-        </main>
-        <Footer />
-        <BoutonWhatsApp />
+        <MotionConfig reducedMotion="user">
+          <a
+            href="#contenu"
+            className="skip-link rounded-sm bg-white px-4 py-3 font-semibold text-brand-navy shadow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
+          >
+            {societeContent.skipLink}
+          </a>
+          <Header />
+          <main id="contenu" tabIndex={-1}>
+            {children}
+          </main>
+          <Footer />
+          <BoutonWhatsApp />
+        </MotionConfig>
       </body>
     </html>
   );
