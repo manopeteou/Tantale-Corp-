@@ -3,6 +3,7 @@
 import type { Metadata } from "next";
 
 import { TuileTantale } from "@/components/about/TuileTantale";
+import { PageTitle } from "@/components/ui/PageTitle";
 import { Reveal } from "@/components/ui/Reveal";
 import { createPageMetadata, pagesContent } from "@/content/pages";
 
@@ -22,9 +23,10 @@ export default function AProposPage(): React.JSX.Element {
     <Reveal className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
       <section className="grid gap-10 md:grid-cols-[1fr_auto] md:items-center">
         <div>
-          <h1 className="text-3xl font-semibold text-brand-navy sm:text-4xl">
-            {content.title}
-          </h1>
+          <PageTitle
+            lines={[content.title]}
+            className="text-3xl font-semibold text-brand-navy sm:text-4xl"
+          />
           <p className="mt-6 max-w-3xl text-lg leading-relaxed text-slate-700">
             {content.origin}
           </p>

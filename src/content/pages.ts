@@ -67,6 +67,8 @@ export const pagesContent = {
     title: "Contact",
     whatsappLinkLabel: "WhatsApp",
     whatsappMessage: "Bonjour Tantale Corp, j'aimerais discuter d'un projet.",
+    emailSubject: "Demande d'information",
+    centralCircuitLabel: "Tantale Corp, nœud central du circuit de contact",
     metadata: {
       title: "Contact | Tantale Corp",
       description:

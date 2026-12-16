@@ -1,6 +1,10 @@
 // Ce composant affiche uniquement les coordonnées définies dans l’environnement.
 // Les contacts manquants sont masqués sans valeur de remplacement.
 
+import {
+  CircuitContact,
+  type ContactChannel,
+} from "@/components/contact/CircuitContact";
 import { pagesContent } from "@/content/pages";
 import { societeContent } from "@/content/societe";
 import { getWhatsAppPhoneNumber } from "@/lib/whatsapp";
@@ -19,52 +23,69 @@ export function ContactDetails(): React.JSX.Element | null {
     pagesContent.contact.whatsappMessage,
   );
 
-  if (!phone && !email && !address && !whatsapp) {
+  const channels: ContactChannel[] = [];
+
+  if (phone) {
+    channels.push({
+      id: "phone",
+      label: societeContent.phoneLabel,
+      value: phone,
+      href: `tel:${phone.replace(/\s/g, "")}`,
+      ariaLabel: `${societeContent.phoneAriaPrefix} ${phone}`,
+    });
+  }
+  if (whatsapp) {
+    channels.push({
+      id: "whatsapp",
+      label: societeContent.whatsappActionLabel,
+      value: whatsapp,
+      href: `https://wa.me/${whatsapp}?text=${whatsappMessage}`,
+      ariaLabel: societeContent.whatsappLabel,
+      target: "_blank",
+      rel: "noopener noreferrer",
+    });
+  }
+  if (email) {
+    channels.push({
+      id: "email",
+      label: societeContent.emailLabel,
+      value: email,
+      href: `mailto:${email}?subject=${encodeURIComponent(
+        pagesContent.contact.emailSubject,
+      )}`,
+      ariaLabel: `${societeContent.emailAriaPrefix} ${email}`,
+    });
+  }
+  if (address) {
+    channels.push({
+      id: "address",
+      label: societeContent.addressLabel,
+      value: address,
+      href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+        address,
+      )}`,
+      ariaLabel: `${societeContent.addressAriaPrefix} ${address}`,
+      target: "_blank",
+      rel: "noopener noreferrer",
+    });
+  }
+
+  if (channels.length === 0) {
     return null;
   }
 
   return (
-    <address
-      aria-label={societeContent.contactDetailsTitle}
-      className="flex flex-col items-start gap-5 not-italic"
-    >
-      {phone ? (
-        <p>
-          <span className="font-semibold">{societeContent.phoneLabel}: </span>
-          <a
-            href={`tel:${phone.replace(/\s/g, "")}`}
-            className="text-brand-blue underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
-          >
-            {phone}
-          </a>
-        </p>
-      ) : null}
-      {email ? (
-        <p>
-          <span className="font-semibold">{societeContent.emailLabel}: </span>
-          <a
-            href={`mailto:${email}`}
-            className="text-brand-blue underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
-          >
-            {email}
-          </a>
-        </p>
-      ) : null}
-      {address ? (
-        <p>
-          <span className="font-semibold">{societeContent.addressLabel}: </span>
-          <span>{address}</span>
-        </p>
-      ) : null}
-      {whatsapp ? (
-        <a
-          href={`https://wa.me/${whatsapp}?text=${whatsappMessage}`}
-          aria-label={societeContent.whatsappLabel}
-          className="motion-interactive inline-flex min-h-12 items-center justify-center rounded-md bg-brand-blue px-5 font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-cyan"
-        >
-          {pagesContent.contact.whatsappLinkLabel}
-        </a>
-      ) : null}
-    </address>
+    <CircuitContact
+      channels={channels}
+      regionLabel={societeContent.contactDetailsTitle}
+      centralLabel={pagesContent.contact.centralCircuitLabel}
+      actionsLabel={societeContent.contactActionsLabel}
+      phoneActionLabel={societeContent.phoneActionLabel}
+      whatsappActionLabel={societeContent.whatsappActionLabel}
+      copyLabel={societeContent.copyPhoneLabel}
+      copyAriaPrefix={societeContent.copyPhoneAriaPrefix}
+      copySuccess={societeContent.copyPhoneSuccess}
+      copyError={societeContent.copyPhoneError}
+    />
   );
 }

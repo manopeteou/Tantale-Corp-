@@ -2,10 +2,16 @@
 // Les textes et les listes visibles proviennent exclusivement de src/content/.
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
 import { CallToAction } from "@/components/content/CallToAction";
 import { CircuitCanvasLoader } from "@/components/hero/CircuitCanvasLoader";
+import { MagneticAction } from "@/components/ui/MagneticAction";
+import { PageTitle } from "@/components/ui/PageTitle";
+import { PointerHalo } from "@/components/ui/PointerHalo";
+import { CircuitSeparator } from "@/components/ui/CircuitSeparator";
 import { Reveal } from "@/components/ui/Reveal";
+import { ServicePreviewCard } from "@/components/services/ServicePreviewCard";
 import { approcheContent } from "@/content/approche";
 import { createPageMetadata, pagesContent } from "@/content/pages";
 import { servicesContent } from "@/content/services";
@@ -23,31 +29,29 @@ export const metadata: Metadata = createPageMetadata(
 export default function HomePage(): React.JSX.Element {
   return (
     <>
-      <section className="relative overflow-hidden bg-brand-navy px-4 py-20 text-white sm:px-6 sm:py-28 lg:px-8">
-        <CircuitCanvasLoader />
+      <section className="relative isolate overflow-hidden bg-brand-navy px-4 py-20 text-white sm:px-6 sm:py-28 lg:px-8">
+        <CircuitCanvasLoader variant="hero" parallax />
+        <PointerHalo />
         <Reveal className="relative z-10 mx-auto max-w-7xl">
-          <h1 className="max-w-4xl text-4xl font-semibold leading-tight text-brand-cyan sm:text-5xl lg:text-6xl">
-            {societeContent.tagline}
-          </h1>
+          <PageTitle
+            lines={societeContent.taglineLines}
+            className="max-w-4xl text-4xl font-semibold leading-tight text-brand-cyan sm:text-5xl lg:text-6xl"
+          />
           <p className="mt-6 max-w-2xl text-lg leading-relaxed sm:text-xl">
             {societeContent.description}
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <Link
-              href="/services"
-              className="motion-interactive inline-flex min-h-12 items-center justify-center rounded-md bg-brand-blue px-5 font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-cyan"
-            >
+            <MagneticAction href="/services">
               {pagesContent.home.servicesLink}
-            </Link>
-            <Link
-              href="/contact"
-              className="motion-interactive inline-flex min-h-12 items-center justify-center rounded-md border border-brand-cyan px-5 font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-cyan"
-            >
+            </MagneticAction>
+            <MagneticAction href="/contact" tone="dark">
               {pagesContent.home.contactLink}
-            </Link>
+            </MagneticAction>
           </div>
         </Reveal>
       </section>
+
+      <CircuitSeparator />
 
       <Reveal className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <section>
@@ -57,22 +61,21 @@ export default function HomePage(): React.JSX.Element {
           <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {servicesContent.items.map((service) => (
               <li key={service.id}>
-                <Link
-                  href="/services"
-                  className="motion-interactive block h-full rounded-lg border border-slate-200 bg-white p-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
-                >
+                <ServicePreviewCard href="/services">
                   <h3 className="text-xl font-semibold text-brand-blue">
                     {service.title}
                   </h3>
                   <p className="mt-3 leading-relaxed text-slate-700">
                     {service.description}
                   </p>
-                </Link>
+                </ServicePreviewCard>
               </li>
             ))}
           </ul>
         </section>
       </Reveal>
+
+      <CircuitSeparator />
 
       <Reveal className="bg-slate-50 px-4 py-16 sm:px-6 lg:px-8">
         <section>
@@ -85,28 +88,31 @@ export default function HomePage(): React.JSX.Element {
             </p>
             <ol className="mt-8 grid gap-5 md:grid-cols-3">
               {approcheContent.steps.map((step) => (
-                <li
-                  key={step.number}
-                  className="motion-interactive rounded-lg border border-slate-200 bg-white p-6"
-                >
-                  <span className="text-sm font-semibold text-brand-blue">
-                    {step.number}
-                  </span>
-                  <h3 className="mt-2 text-xl font-semibold text-brand-navy">
-                    {step.title}
-                  </h3>
+                <li key={step.number} className="relative">
+                  <Link
+                    href={`/approche#${step.id}`}
+                    aria-label={step.ariaLabel}
+                    className="approche-overview-card motion-interactive group flex min-h-32 h-full flex-col items-start rounded-lg border border-slate-200 bg-white p-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
+                  >
+                    <span className="font-mono text-sm font-medium text-brand-blue">
+                      {step.number}
+                    </span>
+                    <h3 className="mt-2 text-xl font-semibold text-brand-navy">
+                      {step.overviewTitle ?? step.title}
+                    </h3>
+                    <ArrowRight
+                      aria-hidden="true"
+                      className="approche-card-arrow mt-auto size-5 self-end text-brand-blue"
+                    />
+                  </Link>
                 </li>
               ))}
             </ol>
-            <Link
-              href="/approche"
-              className="motion-interactive mt-6 inline-flex min-h-11 items-center font-semibold text-brand-blue underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
-            >
-              {pagesContent.home.approachOverviewTitle}
-            </Link>
           </div>
         </section>
       </Reveal>
+
+      <CircuitSeparator />
 
       <CallToAction
         heading={pagesContent.home.callToAction}

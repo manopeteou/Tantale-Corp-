@@ -10,9 +10,25 @@ export const approcheContent = {
   description:
     "Nous écoutons d'abord, nous concevons ensuite, et nous restons à vos côtés après la livraison. Chaque projet est pensé sur mesure, avec un objectif clair : vous faire gagner du temps, de l'efficacité et de la visibilité.",
   steps: [
-    { number: "1", title: "Écouter" },
-    { number: "2", title: "Concevoir" },
-    { number: "3", title: "Accompagner après la livraison" },
+    {
+      id: "ecouter",
+      number: "1",
+      title: "Écouter",
+      ariaLabel: "Écouter : voir le détail de cette étape",
+    },
+    {
+      id: "concevoir",
+      number: "2",
+      title: "Concevoir",
+      ariaLabel: "Concevoir : voir le détail de cette étape",
+    },
+    {
+      id: "accompagner",
+      number: "3",
+      title: "Accompagner après la livraison",
+      overviewTitle: "Accompagner",
+      ariaLabel: "Accompagner : voir le détail de cette étape",
+    },
   ],
   metadata: {
     title: "Notre approche | Tantale Corp",

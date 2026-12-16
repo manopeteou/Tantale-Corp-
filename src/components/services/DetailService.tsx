@@ -1,7 +1,7 @@
 // Ce composant serveur rend les détails éditoriaux d’un service sélectionné.
 // Les textes restent dans src/content/services.ts et ne passent pas dans le client.
 
-import Link from "next/link";
+import { Button } from "@/components/ui/Button";
 
 type DetailServiceProps = {
   /** Identifiant unique associé au bouton qui ouvre ce panneau. */
@@ -30,7 +30,12 @@ export function DetailService({
   actionLabel,
 }: DetailServiceProps): React.JSX.Element {
   return (
-    <div id={id} role="region" aria-labelledby={`${id}-title`}>
+    <div
+      id={id}
+      role="region"
+      aria-labelledby={`${id}-title`}
+      className="service-detail"
+    >
       <h2
         id={`${id}-title`}
         className="text-xl font-semibold text-brand-navy sm:text-2xl"
@@ -38,12 +43,9 @@ export function DetailService({
         {title}
       </h2>
       <p className="mt-3 leading-relaxed text-slate-700">{description}</p>
-      <Link
-        href="/contact"
-        className="motion-interactive mt-5 inline-flex min-h-11 items-center font-semibold text-brand-blue underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
-      >
+      <Button href="/contact" size="compact" className="mt-5">
         {actionLabel}
-      </Link>
+      </Button>
     </div>
   );
 }

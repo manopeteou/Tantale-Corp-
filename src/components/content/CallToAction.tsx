@@ -1,8 +1,8 @@
 // Ce composant affiche un appel à l’action réutilisé dans les pages éditoriales.
 // Les textes et la destination sont transmis depuis les contenus français.
 
-import Link from "next/link";
-
+import { MagneticAction } from "@/components/ui/MagneticAction";
+import { PointerHalo } from "@/components/ui/PointerHalo";
 import { Reveal } from "@/components/ui/Reveal";
 type CallToActionProps = {
   /** Texte à afficher comme titre du bandeau. */
@@ -27,18 +27,16 @@ export function CallToAction({
   href,
 }: CallToActionProps): React.JSX.Element {
   return (
-    <Reveal className="bg-brand-navy px-4 py-12 text-white sm:px-6 lg:px-8">
-      <section>
-        <div className="mx-auto flex max-w-7xl flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
+    <Reveal className="relative isolate overflow-hidden bg-brand-navy px-4 py-12 text-white sm:px-6 lg:px-8">
+      <section className="relative">
+        <PointerHalo />
+        <div className="relative z-10 mx-auto flex max-w-7xl flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
           <h2 className="max-w-3xl text-2xl font-semibold leading-snug sm:text-3xl">
             {heading}
           </h2>
-          <Link
-            href={href}
-            className="motion-interactive inline-flex min-h-12 shrink-0 items-center justify-center rounded-md bg-brand-blue px-5 font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-cyan"
-          >
+          <MagneticAction href={href} tone="dark">
             {linkLabel}
-          </Link>
+          </MagneticAction>
         </div>
       </section>
     </Reveal>

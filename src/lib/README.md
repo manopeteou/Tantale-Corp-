@@ -1,4 +1,5 @@
 # `lib/`
 
 Ce dossier regroupe les hooks et utilitaires partagés de l’application.
-Les intégrations serveur et leurs dépendances seront ajoutées dans les phases prévues.
+Les paramètres de mouvement restent centralisés dans `motion.ts` ; les composants
+doivent conserver des rendus sûrs côté serveur et respecter la réduction du mouvement.

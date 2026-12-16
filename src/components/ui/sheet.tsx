@@ -101,7 +101,7 @@ function SheetContent({
             <button
               type="button"
               aria-label={societeContent.closeMenuLabel}
-              className="absolute top-3 right-3 inline-flex size-11 items-center justify-center rounded-md text-brand-navy hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
+              className="sheet-close-button glass-button glass-button--secondary glass-button--icon text-brand-navy"
             >
               <XIcon aria-hidden="true" className="size-5" />
             </button>
