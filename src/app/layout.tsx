@@ -60,6 +60,7 @@ export default function RootLayout({
     <html
       lang="fr"
       className={`${sora.variable} ${dmSans.variable} ${ibmPlexMono.variable}`}
+      data-scroll-behavior="smooth"
     >
       <body style={motionCssVariables}>
         <MotionConfig reducedMotion="user">
