@@ -1,0 +1,2 @@
+# Ce verrou est géré par Prisma Migrate.
+provider = "postgresql"

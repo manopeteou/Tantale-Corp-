@@ -36,3 +36,21 @@
 - **Mesures de performance :** les boutons ne font pas de flou d’arrière-plan sur mobile ; l’en-tête n’en active qu’un après défilement. Le canvas du pied de page réutilise le moteur du héros, mais à faible densité, à vitesse réduite et chargé à proximité de sa zone. Le circuit de contact emploie SVG et Motion ; ses particules ne modifient que `transform` et `opacity`.
 - **Mesures de poids JavaScript :** les scripts référencés par le HTML pré-rendu pèsent `/` 806 464 octets bruts (264 606 gzip), `/services` 813 286 (267 694 gzip), `/approche` 807 368 (265 051 gzip) et `/contact` 828 996 (272 822 gzip). Compression gzip locale ; CSS, polices et autres ressources exclus.
 - **Vérification mobile :** à 360 px, les quatre routes n’ont pas de débordement horizontal et présentent chacune un seul `h1`. Lighthouse n’a pas été exécuté, son outil n’étant pas disponible dans le dépôt ; aucun score minimal ne peut donc être confirmé.
+
+## 2026-12-17 — Formulaire et conservation des demandes
+
+- **Choix :** Prisma ORM 6.19.3 avec le connecteur PostgreSQL natif ; `DATABASE_URL` utilise l’URL poolée Neon pour les connexions applicatives et `DIRECT_URL` l’URL directe pour Prisma Migrate.
+- **Alternatives écartées :** Prisma ORM 7 avec adaptateur de pilote supplémentaire, car l’adaptateur Neon ajouterait une dépendance hors de la liste autorisée pour cette phase.
+- **Raison :** le guide officiel Prisma ORM 6 pour Neon documente le pooler et `directUrl` dans le schéma. Un singleton Prisma est conservé en développement ; l’index `createdAt` rend la purge annuelle ciblée. Les adresses IP ne sont jamais persistées et seule leur empreinte SHA-256 sert de clé de limitation Upstash.
+- **Choix :** exécuter dans l’action l’ordre honeypot, fenêtre glissante Upstash (5 demandes par heure), vérification Cloudflare Turnstile, schéma Zod, insertion Prisma, puis courriels Resend/React Email.
+- **Alternatives écartées :** persister avant les contrôles anti-abus ou exposer les détails techniques et personnels dans les retours/logs.
+- **Raison :** l’action accepte un objet non fiable, vérifie chaque étape côté serveur et ne passe jamais les champs utilisateur dans les en-têtes. Une panne d’e-mail après insertion reste un succès pour le visiteur ; une panne de base laisse les valeurs du formulaire et les contacts directs disponibles.
+- **Conservation :** le script `npm run purge:requests` efface les demandes de plus de douze mois via `DATABASE_URL`. L’exécuter périodiquement depuis l’hébergeur ; la planification, la validation juridique de la politique, les formalités IPDCP et les transferts hors du Togo restent à confirmer avant mise en ligne.
+
+## 2026-12-17 — Limitation et diagnostic des demandes
+
+- **Choix :** rendre le plafond et la durée Upstash configurables avec `RATE_LIMIT_MAX` et `RATE_LIMIT_WINDOW_MIN`, avec des valeurs par défaut de 5 demandes par heure en production et 50 en développement. En cas de refus, l’interface indique le délai arrondi à la minute suivante depuis la date de réinitialisation Upstash.
+- **Alternatives écartées :** garder le seuil codé en dur ou afficher un délai vague qui ne permet pas de savoir quand réessayer.
+- **Raison :** adapter la protection selon l’environnement sans changer le code ; toute configuration fournie est vérifiée comme entier positif avant création du limiteur.
+- **Journaux :** les erreurs sont résumées par étape et nom/code d’erreur uniquement. Les messages d’erreur bruts ne sont jamais journalisés, car ils peuvent contenir des coordonnées ou d’autres données personnelles. Le code Prisma (par exemple `P1001`) est conservé quand disponible.
+- **Rendu :** l’attribut `data-scroll-behavior="smooth"` est placé sur `<html>` pour déclarer le comportement de défilement déjà utilisé et supprimer l’avertissement de Next.js.

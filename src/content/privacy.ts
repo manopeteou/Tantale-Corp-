@@ -34,6 +34,18 @@ export const privacyContent = {
         "Vous pouvez exercer vos droits relatifs à vos données personnelles en contactant Tantale Corp à l'adresse e-mail publique de contact.",
     },
     {
+      id: "processors",
+      title: "Prestataires et transferts",
+      description:
+        "Les données sont traitées par Neon pour leur stockage, Resend pour l’envoi des e-mails, Cloudflare Turnstile pour la vérification anti-spam, Upstash pour la limitation des envois et Vercel pour l’hébergement. Ces prestataires peuvent traiter les données hors du Togo.",
+    },
+    {
+      id: "address-use",
+      title: "Limitation des abus",
+      description:
+        "L’adresse IP reçue avec la demande sert uniquement à limiter les abus. Elle n’est pas enregistrée dans la base de demandes.",
+    },
+    {
       id: "law",
       title: "Cadre légal",
       description:
