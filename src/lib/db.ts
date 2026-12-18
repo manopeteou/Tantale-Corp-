@@ -1,5 +1,5 @@
-// Ce module partage Prisma Client entre les Server Actions et les scripts.
-// En développement, le singleton global évite de multiplier les connexions HMR.
+// Ce module crée Prisma uniquement lors d’une opération réelle.
+// Cette exigence permet à Next.js de construire les pages sans ouvrir la base.
 import { PrismaClient } from "@prisma/client";
 
 const globalForPrisma = globalThis as typeof globalThis & {
@@ -7,10 +7,14 @@ const globalForPrisma = globalThis as typeof globalThis & {
 };
 
 /**
- * Instance Prisma réutilisée par l’application serveur.
+ * Retourne une instance Prisma réutilisée uniquement après le démarrage d’une action.
+ *
+ * @returns Client Prisma associé au processus serveur courant.
  */
-export const db = globalForPrisma.prismaClient ?? new PrismaClient();
+export function getDb(): PrismaClient {
+  if (!globalForPrisma.prismaClient) {
+    globalForPrisma.prismaClient = new PrismaClient();
+  }
 
-if (process.env.NODE_ENV !== "production") {
-  globalForPrisma.prismaClient = db;
+  return globalForPrisma.prismaClient;
 }

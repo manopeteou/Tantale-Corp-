@@ -54,3 +54,13 @@
 - **Raison :** adapter la protection selon l’environnement sans changer le code ; toute configuration fournie est vérifiée comme entier positif avant création du limiteur.
 - **Journaux :** les erreurs sont résumées par étape et nom/code d’erreur uniquement. Les messages d’erreur bruts ne sont jamais journalisés, car ils peuvent contenir des coordonnées ou d’autres données personnelles. Le code Prisma (par exemple `P1001`) est conservé quand disponible.
 - **Rendu :** l’attribut `data-scroll-behavior="smooth"` est placé sur `<html>` pour déclarer le comportement de défilement déjà utilisé et supprimer l’avertissement de Next.js.
+
+## 2026-12-18 — Préparation du déploiement Vercel
+
+- **Choix :** conserver `postinstall` à `prisma generate`, rendre le client Prisma paresseux avec `getDb()` et garder les clients Resend et Upstash ou les appels Turnstile hors de l’initialisation du build.
+- **Alternatives écartées :** instancier Prisma à l’import du module de données ou exécuter les migrations pendant `next build`.
+- **Raison :** Vercel doit pouvoir générer les pages sans secrets ni disponibilité de Neon, Resend, Upstash ou Cloudflare. Les dépendances externes sont créées ou appelées uniquement lors d’une soumission réelle ; la migration Neon reste une opération explicite avec `prisma migrate deploy`.
+- **Choix :** centraliser `NEXT_PUBLIC_SITE_URL` dans `src/content/societe.ts`, avec `https://tantalecorp.com` comme valeur de repli, et appliquer cette URL comme base Open Graph via `metadataBase`.
+- **Alternatives écartées :** dupliquer l’URL dans les composants ou exiger une variable absente dans tous les environnements.
+- **Raison :** conserver une configuration publique unique tout en permettant un build sans fichier `.env`.
+- **CI :** les variables nécessaires au build sont renseignées dans le workflow avec des valeurs fictives explicitement sans secret. Le fichier `.env.example` reste la liste complète des noms, sans aucune valeur réelle.

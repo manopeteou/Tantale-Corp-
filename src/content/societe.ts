@@ -9,6 +9,8 @@ const taglineLines = ["L'élément clé de votre", "transformation digitale."];
 export const societeContent = {
   name: "Tantale Corp",
   location: "Lomé (Togo)",
+  siteUrl:
+    process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://tantalecorp.com",
   description:
     "Tantale Corp accompagne les entreprises et les organisations dans leur passage au numérique.",
   tagline: taglineLines.join(" "),

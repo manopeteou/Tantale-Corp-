@@ -37,6 +37,7 @@ const ibmPlexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   title: societeContent.name,
   description: societeContent.description,
+  metadataBase: new URL(societeContent.siteUrl),
   icons: {
     icon: "/logos/04_icone_couleur.svg",
   },
