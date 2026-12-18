@@ -8,7 +8,7 @@ import {
   processContactSubmission,
   type ContactSubmissionResult,
 } from "@/lib/contact-submission";
-import { db } from "@/lib/db";
+import { getDb } from "@/lib/db";
 import { sendContactEmails } from "@/lib/mail";
 import { checkContactRateLimit } from "@/lib/ratelimit";
 
@@ -62,7 +62,7 @@ export async function submitContactAction(
       );
     },
     persist: async (data) => {
-      await db.demandeContact.create({
+      await getDb().demandeContact.create({
         data: {
           nom: data.nom,
           email: data.email,

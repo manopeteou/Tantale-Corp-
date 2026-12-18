@@ -9,6 +9,23 @@ on:
 jobs:
   quality:
     runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: postgresql://ci:ci@127.0.0.1:5432/tantale_ci
+      DIRECT_URL: postgresql://ci:ci@127.0.0.1:5432/tantale_ci
+      RESEND_API_KEY: dummy_ci_resend_key
+      CONTACT_TO_EMAIL: ci@example.com
+      RESEND_FROM_EMAIL: ci@example.com
+      TURNSTILE_SECRET_KEY: dummy_ci_turnstile_secret
+      NEXT_PUBLIC_TURNSTILE_SITE_KEY: dummy_ci_turnstile_site
+      UPSTASH_REDIS_REST_URL: https://dummy-ci.upstash.io
+      UPSTASH_REDIS_REST_TOKEN: dummy_ci_upstash_token
+      NEXT_PUBLIC_WHATSAPP: ""
+      NEXT_PUBLIC_EMAIL: ci@example.com
+      NEXT_PUBLIC_PHONE: ""
+      NEXT_PUBLIC_ADDRESS: ""
+      NEXT_PUBLIC_SITE_URL: https://tantalecorp.com
+      RATE_LIMIT_MAX: "5"
+      RATE_LIMIT_WINDOW_MIN: "60"
     steps:
       - name: Récupérer le dépôt
         uses: actions/checkout@v4
