@@ -482,6 +482,7 @@ export function CircuitContact({
                 >
                   <ChannelIcon id={channel.id} />
                   <span className="contact-channel-label">{channel.label}</span>
+                  {" "}
                   <span
                     className={`contact-channel-value ${
                       channel.id === "phone" ? "font-mono" : ""

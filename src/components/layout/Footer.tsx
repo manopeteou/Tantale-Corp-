@@ -31,7 +31,7 @@ export function Footer(): React.JSX.Element {
             alt={societeContent.footerLogoAlt}
             width={215}
             height={70}
-            className="h-auto w-52"
+            style={{ width: "auto", height: "70px" }}
           />
         </Link>
 

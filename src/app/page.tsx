@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 import { CallToAction } from "@/components/content/CallToAction";
+import { OrganizationStructuredData } from "@/components/seo/OrganizationStructuredData";
 import { CircuitCanvasLoader } from "@/components/hero/CircuitCanvasLoader";
 import { MagneticAction } from "@/components/ui/MagneticAction";
 import { PageTitle } from "@/components/ui/PageTitle";
@@ -29,6 +30,7 @@ export const metadata: Metadata = createPageMetadata(
 export default function HomePage(): React.JSX.Element {
   return (
     <>
+      <OrganizationStructuredData />
       <section className="relative isolate overflow-hidden bg-brand-navy px-4 py-20 text-white sm:px-6 sm:py-28 lg:px-8">
         <CircuitCanvasLoader variant="hero" parallax />
         <PointerHalo />
@@ -97,6 +99,7 @@ export default function HomePage(): React.JSX.Element {
                     <span className="font-mono text-sm font-medium text-brand-blue">
                       {step.number}
                     </span>
+                    {" "}
                     <h3 className="mt-2 text-xl font-semibold text-brand-navy">
                       {step.overviewTitle ?? step.title}
                     </h3>

@@ -31,7 +31,7 @@ export function ContactDetails(): React.JSX.Element | null {
       label: societeContent.phoneLabel,
       value: phone,
       href: `tel:${phone.replace(/\s/g, "")}`,
-      ariaLabel: `${societeContent.phoneAriaPrefix} ${phone}`,
+      ariaLabel: `${societeContent.phoneLabel} ${phone}, ${societeContent.phoneAriaPrefix} ${phone}`,
     });
   }
   if (whatsapp) {
@@ -40,7 +40,7 @@ export function ContactDetails(): React.JSX.Element | null {
       label: societeContent.whatsappActionLabel,
       value: whatsapp,
       href: `https://wa.me/${whatsapp}?text=${whatsappMessage}`,
-      ariaLabel: societeContent.whatsappLabel,
+      ariaLabel: `${societeContent.whatsappActionLabel} ${whatsapp}`,
       target: "_blank",
       rel: "noopener noreferrer",
     });
@@ -53,7 +53,7 @@ export function ContactDetails(): React.JSX.Element | null {
       href: `mailto:${email}?subject=${encodeURIComponent(
         pagesContent.contact.emailSubject,
       )}`,
-      ariaLabel: `${societeContent.emailAriaPrefix} ${email}`,
+      ariaLabel: `${societeContent.emailLabel} ${email}`,
     });
   }
   if (address) {
@@ -64,7 +64,7 @@ export function ContactDetails(): React.JSX.Element | null {
       href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
         address,
       )}`,
-      ariaLabel: `${societeContent.addressAriaPrefix} ${address}`,
+      ariaLabel: `${societeContent.addressLabel} ${address}`,
       target: "_blank",
       rel: "noopener noreferrer",
     });

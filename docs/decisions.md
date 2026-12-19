@@ -64,3 +64,17 @@
 - **Alternatives écartées :** dupliquer l’URL dans les composants ou exiger une variable absente dans tous les environnements.
 - **Raison :** conserver une configuration publique unique tout en permettant un build sans fichier `.env`.
 - **CI :** les variables nécessaires au build sont renseignées dans le workflow avec des valeurs fictives explicitement sans secret. Le fichier `.env.example` reste la liste complète des noms, sans aucune valeur réelle.
+
+## 2026-12-19 — Référencement, sécurité et recette navigateur
+
+- **Choix :** chaque page publique déclare une URL canonique et des métadonnées françaises Open Graph/Twitter. Le sitemap et robots.txt contiennent les seules routes publiques. Les images Open Graph et Twitter partagent une composition `next/og` utilisant le logo et la police Sora locaux.
+- **Alternatives écartées :** charger l’image ou la police depuis une ressource tierce, ou inclure routes internes dans l’indexation.
+- **Raison :** garder les cartes de partage générées au build sans requête externe et publier uniquement les contenus confirmés. Les données JSON-LD d’organisation excluent les coordonnées non renseignées.
+- **Choix :** définir X-Content-Type-Options, Referrer-Policy, Permissions-Policy et X-Frame-Options ; déployer le CSP sous `Content-Security-Policy-Report-Only`.
+- **Alternatives écartées :** passer directement le CSP en blocage avant d’avoir observé les scripts Next.js, Motion et le widget Turnstile.
+- **Raison :** les rapports permettent de repérer les ressources légitimes à autoriser sans empêcher le rendu pendant la recette. Après validation des rapports et de Turnstile, convertir le nom d’en-tête en `Content-Security-Policy`, réduire les sources et vérifier tous les parcours avant déploiement.
+- **Tests :** Playwright utilise Chromium desktop et le profil mobile Pixel, avec `@axe-core/playwright`. Les scénarios ne réalisent que la validation côté navigateur et n’appellent pas l’action qui écrit dans Prisma. Le job CI est activable par `RUN_PLAYWRIGHT=true` et ne reçoit que des variables factices.
+- **Exploitation :** les responsabilités des services, journaux, migrations de production, restauration, purge et gestion du domaine sont documentées dans `docs/exploitation.md`.
+- **Images sociales :** Next.js 16 fournit les images de partage par les routes de fichiers `opengraph-image` et `twitter-image`, sans suffixe `.png` garanti. Satori ne prend pas en charge le WOFF2 produit par `next/font` ni les polices variables ; ces routes utilisent donc une instance statique Sora 600 locale, conservée avec sa licence OFL.
+- **Alternatives écartées :** dupliquer un chemin `.png` non servi, ou demander la police à une ressource distante lors du rendu.
+- **Raison :** les métadonnées automatiques de Next.js pointent vers les routes réellement servies, et la police Sora est rendue sans dépendance réseau, y compris pendant la génération de l’image.
