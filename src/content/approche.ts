@@ -14,25 +14,26 @@ export const approcheContent = {
       id: "ecouter",
       number: "1",
       title: "Écouter",
-      ariaLabel: "Écouter : voir le détail de cette étape",
+      ariaLabel: "1 Écouter",
     },
     {
       id: "concevoir",
       number: "2",
       title: "Concevoir",
-      ariaLabel: "Concevoir : voir le détail de cette étape",
+      ariaLabel: "2 Concevoir",
     },
     {
       id: "accompagner",
       number: "3",
       title: "Accompagner après la livraison",
       overviewTitle: "Accompagner",
-      ariaLabel: "Accompagner : voir le détail de cette étape",
+      ariaLabel: "3 Accompagner",
     },
   ],
   metadata: {
     title: "Notre approche | Tantale Corp",
     description:
       "Nous écoutons d'abord, nous concevons ensuite, et nous restons à vos côtés après la livraison.",
+    path: "/approche",
   },
 };

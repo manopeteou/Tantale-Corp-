@@ -38,13 +38,27 @@ export const metadata: Metadata = {
   title: societeContent.name,
   description: societeContent.description,
   metadataBase: new URL(societeContent.siteUrl),
-  icons: {
-    icon: "/logos/04_icone_couleur.svg",
-  },
+  manifest: "/manifest.webmanifest",
   openGraph: {
     title: societeContent.name,
     description: societeContent.description,
     type: "website",
+    locale: "fr_FR",
+    siteName: societeContent.name,
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: societeContent.tagline,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: societeContent.name,
+    description: societeContent.description,
+    images: ["/twitter-image"],
   },
 };
 

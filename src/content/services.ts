@@ -54,5 +54,6 @@ export const servicesContent = {
     title: "Services | Tantale Corp",
     description:
       "Conseil en technologies de l'information, digitalisation des processus, développement d'applications mobiles et web, gestion de systèmes informatiques et de réseaux.",
+    path: "/services",
   },
 };

@@ -8,11 +8,13 @@ Site vitrine Next.js de Tantale Corp, structuré selon le blueprint technique.
 - `npm run lint` : vérifier ESLint.
 - `npm run typecheck` : vérifier les types TypeScript.
 - `npm test` : exécuter les tests de validation et de traitement des demandes.
+- `npm run test:e2e` : exécuter les tests Playwright desktop et mobile.
 - `npm run db:generate` : générer Prisma Client depuis le schéma.
 - `npm run db:migrate` : créer/appliquer une migration avec `DIRECT_URL`.
 - `npm run purge:requests` : supprimer les demandes de plus de 12 mois avec `DATABASE_URL` (Node.js 22.9 ou supérieur).
 - `npm run format` : formater les fichiers de l’application et de configuration.
 - `npm run build` : construire l’application pour la production.
+- `npx playwright install chromium` : installer Chromium pour les tests navigateur.
 
 Les textes et métadonnées se trouvent dans `src/content/`. Les coordonnées publiques sont à renseigner dans les variables `NEXT_PUBLIC_*` décrites dans `.env.example`.
 
@@ -38,3 +40,11 @@ Les dépendances sont verrouillées dans `package-lock.json`.
 4. Planifier `npm run purge:requests` sur l’environnement configuré pour supprimer les demandes antérieures à 12 mois.
 
 Le build ne se connecte pas à Neon, ne crée pas de client Resend ou Upstash et n’appelle pas Turnstile. Les variables restent décrites sans valeur dans `.env.example`.
+
+## Référencement, tests et exploitation
+
+Les routes publiques ont des URL canoniques, des métadonnées Open Graph/Twitter, une image de partage générée et sont listées dans le sitemap. Les tests Playwright vérifient la navigation, le formulaire côté navigateur, les métadonnées, le sitemap, les pages d’erreur et les problèmes d’accessibilité sérieux ou critiques sur les pages principales.
+
+Le job Playwright du workflow GitHub Actions est optionnel : l’activer avec la variable de dépôt `RUN_PLAYWRIGHT=true`. Il utilise des coordonnées factices et ne soumet pas de demande.
+
+Consulter [docs/exploitation.md](./docs/exploitation.md) pour les rôles des services, la procédure de migration de production, la purge des demandes, la restauration et le renouvellement du domaine.

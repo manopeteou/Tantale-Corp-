@@ -441,6 +441,7 @@ export function FormulaireContact({
           <div
             id="contact-turnstile-widget"
             ref={widgetContainer}
+            role="group"
             tabIndex={-1}
             aria-label={contactFormContent.turnstileLabel}
             className="contact-form-turnstile-widget"

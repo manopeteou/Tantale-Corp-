@@ -2,11 +2,15 @@
 // Les valeurs servent aussi aux métadonnées Open Graph générées par chaque route.
 import type { Metadata } from "next";
 
+import { societeContent } from "./societe";
+
 type PageMetadataContent = {
   /** Titre français déclaré dans la source éditoriale de la page. */
   title: string;
   /** Description française déclarée dans la source éditoriale de la page. */
   description: string;
+  /** Chemin canonique absolu depuis la racine du site. */
+  path: string;
 };
 
 /**
@@ -18,14 +22,35 @@ type PageMetadataContent = {
 export function createPageMetadata({
   title,
   description,
+  path,
 }: PageMetadataContent): Metadata {
   return {
     title,
     description,
+    alternates: {
+      canonical: path,
+    },
     openGraph: {
       title,
       description,
       type: "website",
+      locale: "fr_FR",
+      url: new URL(path, societeContent.siteUrl).toString(),
+      siteName: societeContent.name,
+      images: [
+        {
+          url: "/opengraph-image",
+          width: 1200,
+          height: 630,
+          alt: societeContent.tagline,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: ["/twitter-image"],
     },
   };
 }
@@ -39,6 +64,7 @@ export const pagesContent = {
       title: "Tantale Corp | L'élément clé de votre transformation digitale",
       description:
         "Tantale Corp accompagne les entreprises et les organisations dans leur passage au numérique.",
+      path: "/",
     },
     servicesLink: "Voir nos services",
     servicesOverviewTitle: "Nos services",
@@ -61,6 +87,7 @@ export const pagesContent = {
       title: "À propos | Tantale Corp",
       description:
         "Notre nom vient du tantale, un métal rare, résistant et indispensable à l'électronique moderne.",
+      path: "/a-propos",
     },
   },
   contact: {
@@ -73,6 +100,7 @@ export const pagesContent = {
       title: "Contact | Tantale Corp",
       description:
         "Coordonnées de Tantale Corp, entreprise de services informatiques basée à Lomé (Togo).",
+      path: "/contact",
     },
   },
   legal: {
@@ -80,6 +108,7 @@ export const pagesContent = {
     metadata: {
       title: "Mentions légales | Tantale Corp",
       description: "Mentions légales de Tantale Corp.",
+      path: "/mentions-legales",
     },
   },
   privacy: {
@@ -88,6 +117,7 @@ export const pagesContent = {
       title: "Confidentialité | Tantale Corp",
       description:
         "Données collectées par le formulaire de contact, finalité, consentement, durée de conservation et droits des personnes.",
+      path: "/confidentialite",
     },
   },
 };

@@ -5,6 +5,7 @@ name: CI
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 jobs:
   quality:
@@ -20,7 +21,7 @@ jobs:
       UPSTASH_REDIS_REST_URL: https://dummy-ci.upstash.io
       UPSTASH_REDIS_REST_TOKEN: dummy_ci_upstash_token
       NEXT_PUBLIC_WHATSAPP: ""
-      NEXT_PUBLIC_EMAIL: ci@example.com
+      NEXT_PUBLIC_EMAIL: ci@example.test
       NEXT_PUBLIC_PHONE: ""
       NEXT_PUBLIC_ADDRESS: ""
       NEXT_PUBLIC_SITE_URL: https://tantalecorp.com
@@ -44,3 +45,38 @@ jobs:
         run: npm test
       - name: Construire l’application
         run: npm run build
+
+  playwright:
+    if: ${{ vars.RUN_PLAYWRIGHT == 'true' }}
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: postgresql://ci:ci@127.0.0.1:5432/tantale_ci
+      DIRECT_URL: postgresql://ci:ci@127.0.0.1:5432/tantale_ci
+      RESEND_API_KEY: dummy_ci_resend_key
+      CONTACT_TO_EMAIL: ci@example.test
+      RESEND_FROM_EMAIL: ci@example.test
+      TURNSTILE_SECRET_KEY: dummy_ci_turnstile_secret
+      NEXT_PUBLIC_TURNSTILE_SITE_KEY: ""
+      UPSTASH_REDIS_REST_URL: https://dummy-ci.upstash.io
+      UPSTASH_REDIS_REST_TOKEN: dummy_ci_upstash_token
+      NEXT_PUBLIC_WHATSAPP: "22890123456"
+      NEXT_PUBLIC_EMAIL: contact@example.test
+      NEXT_PUBLIC_PHONE: "+228 90 12 34 56"
+      NEXT_PUBLIC_ADDRESS: ""
+      NEXT_PUBLIC_SITE_URL: https://tantalecorp.com
+      RATE_LIMIT_MAX: "5"
+      RATE_LIMIT_WINDOW_MIN: "60"
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+      - name: Configurer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Installer les dépendances
+        run: npm ci
+      - name: Installer Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Tester les parcours navigateur
+        run: npm run test:e2e
